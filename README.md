@@ -222,3 +222,36 @@ python longest_common_prefix.py
 ```
 
 In the worst case, characters may be removed from the first string for several words. Let `n` be the number of strings and `m` be the length of the first string. The worst-case time complexity can be `O(n * m)`, and the additional space complexity is `O(m)` for a sliced prefix in Python (the result/prefix storage).
+
+## Longest Palindromic Substring
+
+The solution is in [longest_palindrome.py](longest_palindrome.py). It expands around each possible center to find the longest palindrome in the string.
+
+### Code explanation
+
+1. `res` stores the longest palindrome found so far.
+2. The outer loop considers each index `i` as a possible palindrome center.
+3. The first `while` loop checks an odd-length palindrome by starting both `left` and `right` at `i`.
+4. Matching characters are compared; if the palindrome is longer than `res`, `res` is updated with `s[left:right + 1]`.
+5. `left` moves one position left and `right` moves one position right to expand the palindrome.
+6. The second `while` loop checks an even-length palindrome by starting `left` at `i` and `right` at `i + 1`.
+7. It expands and updates `res` in the same way.
+8. After all centers are checked, `res` is returned.
+
+The outer loop handles odd-length palindromes and even-length palindromes separately. For example, `"babad"` can return `"bab"` (or `"aba"`; either is a valid longest palindrome). This implementation prints `"bab"` for `"babad"` because it encounters that result first.
+
+### Example output
+
+Running [longest_palindrome.py](longest_palindrome.py) prints:
+
+```text
+bab
+```
+
+Run the example with:
+
+```sh
+python longest_palindrome.py
+```
+
+Time complexity is `O(n^2)` because expansion can occur for each of the `n` centers. In the worst case, the space used by the result and slicing is `O(n)`, while the algorithm uses `O(1)` additional working space aside from the output.
